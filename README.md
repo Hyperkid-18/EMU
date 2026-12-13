@@ -1,19 +1,19 @@
 # EMU — Multi-OS Experiments
 
-EMU is a workspace for exploring operating-system-inspired experiences. The current project is **Orbit**, a polished app-catalog prototype packaged as a lightweight Android app.
+EMU is a workspace for exploring operating-system-inspired experiences. The current project is **Orbit**, a polished app catalog built as a native Android application.
 
 > **Scope:** Orbit is a catalog UI, not an operating-system emulator, dual-boot manager, or OS installer. It runs as a regular app.
 
 ## Orbit
 
-Orbit is a responsive catalog demo with:
+Orbit is a native Android catalog demo with:
 
 - App discovery, category filters, and search
 - Saved apps and a simulated personal library
-- A custom interface that works on phone and desktop screens
-- A small Android WebView wrapper that loads the catalog locally
+- A custom phone-friendly interface built from Android views
+- Saved apps and library selections stored on the device
 
-The catalog's “Add” buttons only update the demo interface; they do not install apps.
+The catalog's “Add” buttons only add demo entries to the in-app library; they do not install apps. Orbit does not use a WebView to display its interface.
 
 ## Build and publish an APK from your phone
 
@@ -31,14 +31,13 @@ The workflow also saves the APK as an artifact on the Actions run. Use a new tag
 ```text
 .
 ├── .github/workflows/release-apk.yml  # Phone-triggered build and release
-├── app/                               # Android WebView wrapper and bundled catalog
-├── index.html                         # Standalone browser version
+├── app/                               # Native Android application
 ├── build.gradle
 └── settings.gradle
 ```
 
 ## Safety and privacy
 
-Orbit does not unlock bootloaders, obtain root, use DirtyFrag or other exploits, install other apps, or change device settings. The Android wrapper loads the bundled catalog and does not request network access.
+Orbit does not unlock bootloaders, obtain root, use DirtyFrag or other exploits, install other apps, or change device settings. The app does not request network access.
 
 The workflow produces a debug-signed APK for testing. The existing Apache-2.0 license is retained.
