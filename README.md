@@ -1,8 +1,8 @@
-# EMU — Multi-OS Experiments
+# EMU — OS Interface Simulator
 
-EMU is a workspace for exploring operating-system-inspired experiences. The current project is **Orbit**, a polished app catalog built as a native Android application.
+EMU is a simulator project for exploring operating-system-inspired experiences. The current project is **Orbit**, a polished mobile app-catalog experience built as a native Android application.
 
-> **Scope:** Orbit is a catalog UI, not an operating-system emulator, dual-boot manager, or OS installer. It runs as a regular app.
+> **Scope:** Orbit simulates an app-catalog experience; it does not emulate or boot another operating system, manage dual boot, or install an OS. It runs as a regular app.
 
 ## Orbit
 
