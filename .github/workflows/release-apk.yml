@@ -1,10 +1,10 @@
-name: Build and publish APK
+name: Publish Android Emulator APK
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Release tag, for example v1.0.0
+        description: Release tag, for example v2.0.0
         required: true
         type: string
 
@@ -12,36 +12,29 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out EMU
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Download pinned upstream Limbo APK
+        run: |
+          mkdir -p dist
+          curl --fail --location --retry 3 \
+            --output dist/EMU-Android-x86-QEMU.apk \
+            https://github.com/limboemu/limbo/releases/download/v6.0.1-LimboEmulator/limbo-android-x86-6.0.1-qemu-5.1.0.apk
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Verify upstream APK
+        run: |
+          echo "38d8a68a92c709d3f21682fbc317246a527779648c5c8962926d19a12468a0b6  dist/EMU-Android-x86-QEMU.apk" \
+            | sha256sum --check
 
       - name: Save APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: orbit-app-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: emu-android-x86-qemu-apk
+          path: dist/EMU-Android-x86-QEMU.apk
           if-no-files-found: error
 
       - name: Publish APK to GitHub Release
@@ -49,7 +42,13 @@ jobs:
         with:
           tag_name: ${{ inputs.release_tag }}
           target_commitish: ${{ github.sha }}
-          name: Orbit ${{ inputs.release_tag }}
-          generate_release_notes: true
-          files: app/build/outputs/apk/debug/app-debug.apk
+          name: EMU Android Emulator ${{ inputs.release_tag }}
+          body: |
+            This release mirrors the unmodified Limbo Emulator 6.0.1 Android x86 APK, which includes QEMU 5.1.0.
+
+            The emulator app is for ARM64 Android hosts and emulates x86-64 PC guests. No guest operating-system image is included. See the [EMU README](https://github.com/Hyperkid-18/EMU#run-an-android-guest) for notes.
+
+            Upstream source: https://github.com/limboemu/limbo/tree/v6.0.1-LimboEmulator
+            License: GPL-2.0. The APK SHA-256 is verified before publication.
+          files: dist/EMU-Android-x86-QEMU.apk
           fail_on_unmatched_files: true

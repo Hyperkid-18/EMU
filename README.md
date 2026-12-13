@@ -1,43 +1,29 @@
-# EMU — Multi-OS Emulator
+# EMU — Android system emulator
 
-EMU is a project for exploring operating-system-inspired experiences. The current app, **Orbit**, is a native Android emulator of a polished mobile app-catalog experience.
+EMU now distributes **Limbo Emulator**, a real QEMU-based system emulator for Android. It runs virtual machines with an emulated x86-64 PC; it is not the previous Orbit app-catalog demo.
 
-> **Scope:** Orbit emulates an app-catalog experience; it does not boot another operating system, manage dual boot, or install an OS. It runs as a regular app.
+## Get the APK
 
-## Orbit
+Open [Releases](https://github.com/Hyperkid-18/EMU/releases) and download `EMU-Android-x86-QEMU.apk`. The APK is the upstream Limbo 6.0.1 Android x86 build, which includes QEMU 5.1.0 and supports ARM64 Android phones as the host.
 
-Orbit is a native Android catalog demo with:
+This is an unmodified upstream APK mirrored in EMU's releases, not a binary built from the former Orbit source. Its SHA-256 is checked by the release workflow.
 
-- App discovery, category filters, and search
-- Saved apps and a simulated personal library
-- A custom phone-friendly interface built from Android views
-- Saved apps and library selections stored on the device
+## Run an Android guest
 
-The catalog's “Add” buttons only add demo entries to the in-app library; they do not install apps. Orbit does not use a WebView to display its interface.
+The emulator APK does **not** contain an Android operating-system image. You need a compatible, legally obtained x86-64 Android guest image (for example, an Android-x86 ISO). In Limbo, create a virtual machine, select the x86-64 guest architecture, attach the image, and start the VM. Emulation on a phone is software-based and can be very slow; guest image compatibility varies.
 
-## Build and publish an APK from your phone
+## Build and release from your phone
 
-No Android Studio or local build tools are needed. GitHub Actions builds the APK on a hosted runner.
+The GitHub Actions workflow publishes the pinned upstream emulator APK:
 
-1. Open the repository on GitHub and select **Actions**.
-2. Select **Build and publish APK**, then tap **Run workflow**.
-3. Enter a release tag, such as `v1.0.0`, and start the run.
-4. After the run succeeds, open **Releases** and download `app-debug.apk` from the new release.
+1. Open **Actions** and choose **Publish Android Emulator APK**.
+2. Tap **Run workflow** and enter a new release tag, such as `v2.0.0`.
+3. When the workflow completes, open **Releases** and download `EMU-Android-x86-QEMU.apk`.
 
-The workflow also saves the APK as an artifact on the Actions run. Use a new tag for each release.
+The workflow downloads the upstream release and verifies its SHA-256 before publishing it. It does not compile QEMU from source.
 
-## Project layout
+## Source and license
 
-```text
-.
-├── .github/workflows/release-apk.yml  # Phone-triggered build and release
-├── app/                               # Native Android application
-├── build.gradle
-└── settings.gradle
-```
+The upstream Limbo source is pinned in [`upstream/limbo`](upstream/limbo) at tag [`v6.0.1-LimboEmulator`](https://github.com/limboemu/limbo/tree/v6.0.1-LimboEmulator). Limbo is licensed under GPL-2.0; see [`LICENSE`](LICENSE) and the upstream repository for its notices and build instructions.
 
-## Safety and privacy
-
-Orbit does not unlock bootloaders, obtain root, use DirtyFrag or other exploits, install other apps, or change device settings. The app does not request network access.
-
-The workflow produces a debug-signed APK for testing. The existing Apache-2.0 license is retained.
+The emulator runs in an ordinary app sandbox. It does not unlock the phone's bootloader, obtain root, use DirtyFrag, or modify the host operating system.

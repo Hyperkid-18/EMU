@@ -1,0 +1,3 @@
+[submodule "upstream/limbo"]
+	path = upstream/limbo
+	url = https://github.com/limboemu/limbo.git
