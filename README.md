@@ -1,4 +1,4 @@
-# EMU — Android system emulator
+#Sol — Android system emulator
 
 EMU now distributes **Limbo Emulator**, a real QEMU-based system emulator for Android. It runs virtual machines with an emulated x86-64 PC; it is not the previous Orbit app-catalog demo.
 
