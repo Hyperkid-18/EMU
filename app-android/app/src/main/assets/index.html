@@ -60,15 +60,9 @@
       .system-details { margin: 10px 0; padding-top: 9px; border-top: 1px solid #ffffff10; color: #9997ad; font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
       .download-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 35px; border: 1px solid #baa0f13d; border-radius: 9px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; text-decoration: none; }
       .download-action:active { background: #a98ae738; }
-      .root-check { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 11px 12px; border: 1px solid #ffffff13; border-radius: 11px; background: #ffffff06; }
-      .root-check-copy strong,.root-check-copy small { display: block; }
-      .root-check-copy strong { font-size: 10px; }
-      .root-check-copy small { margin-top: 4px; color: #aaa8bb; font-size: 8px; line-height: 1.45; }
-      .root-check button { min-height: 31px; padding: 0 10px; border: 1px solid #baa0f13d; border-radius: 8px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; white-space: nowrap; }
-      .root-check button:disabled { opacity: .65; }
-      .root-status { margin: 8px 0 0; color: #b8b4c8; font-size: 9px; line-height: 1.5; }
-      .root-status.granted { color: #9de2bc; }
-      .root-status.denied { color: #edbaaa; }
+      .engine-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 38px; margin-top: 11px; border: 1px solid #baa0f13d; border-radius: 10px; background: #a98ae71a; color: #e4d8ff; font-size: 10px; font-weight: 600; }
+      .engine-action:active { background: #a98ae738; }
+      .engine-status { min-height: 15px; margin: 8px 0 0; color: #aaa8bb; font-size: 9px; line-height: 1.5; text-align: center; }
       .system-top { display: flex; align-items: center; gap: 10px; }
       .system-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; color: #27213d; font-size: 15px; font-weight: 800; }
       .infinity { background: linear-gradient(145deg,#b4ddff,#91aaff); }
@@ -99,10 +93,10 @@
       <section id="home">
         <div class="eyebrow">A CALMER WAY TO EXPLORE</div>
         <h1>Another system,<br><span>one safe step at a time.</span></h1>
-        <p class="intro">Browse guest-system images from the current catalog. This build does not switch or install operating systems.</p>
-        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Catalog build — no switching runtime</strong><small>Guest images can be browsed and downloaded, but this build cannot install or boot them. Root access alone does not add switching support.</small></div></div>
-        <div class="root-check"><div class="root-check-copy"><strong>Check root access</strong><small>Tap Check, then approve Sol in KernelSU or your root manager. It only runs `id -u`.</small></div><button id="root-check-button">Check</button></div>
-        <p class="root-status" id="root-status" role="status" aria-live="polite">Root has not been checked.</p>
+        <p class="intro">Browse guest-system images here; use the official OneOS engine for device checks, setup, and switching.</p>
+        <div class="notice" role="note"><span class="notice-icon">↗</span><div><strong>Switch with the official OneOS engine</strong><small>Sol opens OneOS when installed. OneOS handles device compatibility, root approval, guest setup, and switching. Install it from its official release page if needed.</small></div></div>
+        <button class="engine-action" data-open-engine>Open OneOS engine</button>
+        <p class="engine-status" id="engine-status" role="status" aria-live="polite">Guest images are informational here; choose and set them up in OneOS.</p>
         <div class="section-head"><h2>Guest systems</h2><span>Upstream image catalog</span></div>
         <div class="system-list">
           <article class="system-card"><div class="system-top"><span class="system-icon motorola">M</span><div class="system-meta"><strong>Hello UI 17</strong><small>Motorola Signature 27 · Android 17 guest</small></div><span class="status-pill">10.11 GB</span></div><p class="system-detail">The guest image is available in the upstream catalog. Tap through to download it.</p><button class="download-action" data-page="systems">Browse guest systems</button></article>
@@ -111,15 +105,17 @@
       </section>
       <section id="systems" hidden>
         <div class="eyebrow">GUEST IMAGE LIBRARY</div><h1>Choose a <span>system image.</span></h1>
-        <p class="intro">Browse guest images currently listed by the upstream image catalog, including Motorola Hello UI 17.</p>
-        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Images are large; runtime is separate</strong><small>Files are hosted externally and can be several gigabytes. This catalog can open image downloads, but this Sol build cannot verify, install, or boot guest systems.</small></div></div>
+        <p class="intro">Browse the upstream guest-image catalog, including Motorola Hello UI 17. Open OneOS to check compatibility and switch systems.</p>
+        <div class="notice" role="note"><span class="notice-icon">↗</span><div><strong>OneOS performs setup and switching</strong><small>Image downloads are hosted externally. Sol hands off to the official OneOS app for device validation, root approval, installation, and boot.</small></div></div>
+        <button class="engine-action" data-open-engine>Open OneOS engine</button>
+        <p class="engine-status" role="status">OneOS asks for root permission for its own switching workflow.</p>
         <div class="catalog-tools"><input id="system-search" type="search" placeholder="Search guest systems..." aria-label="Search guest systems"><p class="catalog-note">Catalog snapshot: December 24, 2026 · Image links and SHA-256 values from the upstream image catalog. Image listings are not device compatibility guarantees.</p></div>
         <div class="catalog-list" id="catalog-list"></div>
       </section>
       <section id="about" hidden>
         <div class="eyebrow">ABOUT SOL</div><h1>Made to explore,<br><span>not to take risks.</span></h1>
         <p class="intro">This Android shell is a visual preview of a future system companion.</p>
-        <div class="about-card"><strong>What this build can do</strong><br>Check whether a root provider grants this app `su`, browse the upstream guest-image catalog, and open external image downloads.<br><br><strong>What this build cannot do</strong><br>Verify image hashes, install guest images, switch systems, or alter the host operating system. A successful root check confirms permission only; this catalog build contains no switching runtime.<br><br>Guest image files are hosted externally; no system image is bundled.</div>
+        <div class="about-card"><strong>Sol is the styled catalog and launcher</strong><br>Sol browses the upstream guest-image catalog and opens the official OneOS app for its switching engine.<br><br><strong>OneOS handles</strong><br>Root approval, device compatibility checks, image validation, setup, switching, and return to the host system.<br><br>OneOS is a separate official app and is not bundled in Sol. Download it from the <a href="https://github.com/fahadalijaved/OneOS/releases/latest">official releases</a>.</div>
       </section>
     </main>
     <nav aria-label="Main navigation">
@@ -138,48 +134,16 @@
       </article>`;
       const catalog = document.getElementById("catalog-list");
       const search = document.getElementById("system-search");
-      const rootStatus = document.getElementById("root-status");
-      const rootCheckButton = document.getElementById("root-check-button");
-      let rootCheckTimeout;
-      document.getElementById("root-check-button").addEventListener("click", () => {
-        clearTimeout(rootCheckTimeout);
-        rootCheckButton.disabled = true;
-        rootStatus.className = "root-status";
-        rootStatus.textContent = "Root request sent. Check your root manager for a prompt and approve Sol.";
-        if (window.SolRoot && typeof window.SolRoot.checkRoot === "function") {
-          window.SolRoot.checkRoot();
-          rootCheckTimeout = window.setTimeout(() => {
-            rootCheckButton.disabled = false;
-            rootStatus.classList.add("denied");
-            rootStatus.textContent = "No response from the root manager. Open KernelSU and check Sol's app policy.";
-          }, 25_000);
+      const engineStatus = document.getElementById("engine-status");
+      document.querySelectorAll("[data-open-engine]").forEach((button) => button.addEventListener("click", () => {
+        engineStatus.textContent = "Opening OneOS. Select the guest system and follow its device and root checks there.";
+        if (window.SolEngine && typeof window.SolEngine.openOneOS === "function") {
+          window.SolEngine.openOneOS();
         } else {
-          rootCheckButton.disabled = false;
-          rootStatus.classList.add("denied");
-          rootStatus.textContent = "Root checks are available in the installed Android app, not in the browser preview.";
+          engineStatus.textContent = "Install the official OneOS app to use its switching engine.";
+          window.open("https://github.com/fahadalijaved/OneOS/releases/latest", "_blank", "noopener");
         }
-      });
-      window.onRootCheckStarted = () => {
-        rootStatus.textContent = "Waiting for root approval. If no prompt appears, open KernelSU and check Sol's app policy.";
-      };
-      window.onRootCheckResult = (result) => {
-        clearTimeout(rootCheckTimeout);
-        rootCheckButton.disabled = false;
-        rootStatus.className = "root-status";
-        if (result === "granted") {
-          rootStatus.classList.add("granted");
-          rootStatus.textContent = "Root access granted. This build still has no OS switching runtime.";
-        } else if (result === "denied") {
-          rootStatus.classList.add("denied");
-          rootStatus.textContent = "Root was denied or unavailable. Open KernelSU → Superuser, enable Sol, then check again.";
-        } else if (result === "timeout") {
-          rootStatus.classList.add("denied");
-          rootStatus.textContent = "No root response within 20 seconds. Check KernelSU for a pending request, then try again.";
-        } else {
-          rootStatus.classList.add("denied");
-          rootStatus.textContent = "Root could not be checked. Confirm a root provider is installed and try again.";
-        }
-      };
+      }));
       const renderCatalog = () => {
         const query = search.value.trim().toLowerCase();
         const matching = window.guestImages.filter((image) =>

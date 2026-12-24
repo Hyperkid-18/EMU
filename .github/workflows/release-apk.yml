@@ -74,7 +74,7 @@ jobs:
 
             The emulator app is for ARM64 Android hosts and emulates x86-64 PC guests. No guest operating-system image is included. See the [EMU README](https://github.com/Hyperkid-18/EMU#run-an-android-guest) for notes.
 
-            `Sol-Guest-Catalog-Debug.apk` is a debug-signed guest-image catalog with external download links and an optional, read-only root permission check (`su -c id -u`). Approve the request in the root manager when prompted. Root access does not enable installing or booting guest systems. Debug builds from different workflow runs may require uninstalling the previous build before updating.
+            `Sol-Guest-Catalog-Debug.apk` is a debug-signed styled catalog and launcher that opens the separately installed official OneOS app for its root checks and system-switching engine. It does not bundle or reimplement that engine. Debug builds from different workflow runs may require uninstalling the previous build before updating.
 
             Upstream source: https://github.com/limboemu/limbo/tree/v6.0.1-LimboEmulator
             License: GPL-2.0. The APK SHA-256 is verified before publication.

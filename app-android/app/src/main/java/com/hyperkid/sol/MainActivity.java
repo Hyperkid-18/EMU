@@ -11,13 +11,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.TimeUnit;
-
 public final class MainActivity extends Activity {
     private WebView webView;
 
@@ -38,7 +31,8 @@ public final class MainActivity extends Activity {
                     return false;
                 }
                 if ("https".equals(uri.getScheme())
-                        && "huggingface.co".equals(uri.getHost())) {
+                        && ("huggingface.co".equals(uri.getHost())
+                        || "github.com".equals(uri.getHost()))) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     } catch (ActivityNotFoundException exception) {
@@ -54,50 +48,46 @@ public final class MainActivity extends Activity {
             }
         });
         webView.getSettings().setJavaScriptEnabled(true);
-        webView.addJavascriptInterface(new RootDiagnostics(), "SolRoot");
+        webView.addJavascriptInterface(new EngineBridge(), "SolEngine");
         webView.loadUrl("file:///android_asset/index.html");
         setContentView(webView);
     }
 
-    private final class RootDiagnostics {
+    private final class EngineBridge {
         @JavascriptInterface
-        public void checkRoot() {
+        public void openOneOS() {
             runOnUiThread(() -> {
+                Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.fahadali.oneos");
+                if (launchIntent != null) {
+                    try {
+                        startActivity(launchIntent);
+                    } catch (ActivityNotFoundException exception) {
+                        showInstallPage();
+                    }
+                } else {
+                    showInstallPage();
+                }
+            });
+        }
+
+        private void showInstallPage() {
+            Toast.makeText(
+                    MainActivity.this,
+                    "Install the official OneOS app to use its switching engine.",
+                    Toast.LENGTH_LONG
+            ).show();
+            try {
+                startActivity(new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/fahadalijaved/OneOS/releases/latest")
+                ));
+            } catch (ActivityNotFoundException exception) {
                 Toast.makeText(
                         MainActivity.this,
-                        "Approve Sol's root request in your root manager.",
+                        "No browser is available to open the OneOS release page.",
                         Toast.LENGTH_LONG
                 ).show();
-                webView.evaluateJavascript("window.onRootCheckStarted()", null);
-            });
-            new Thread(() -> {
-                String result = "unavailable";
-                try {
-                    Process process = Runtime.getRuntime().exec(new String[]{"su", "-c", "id -u"});
-                    if (!process.waitFor(20, TimeUnit.SECONDS)) {
-                        process.destroyForcibly();
-                        result = "timeout";
-                    } else {
-                        byte[] output;
-                        try (InputStream input = process.getInputStream()) {
-                            output = input.readNBytes(128);
-                        }
-                        int exitCode = process.exitValue();
-                        String uid = new String(output, StandardCharsets.UTF_8).trim();
-                        result = exitCode == 0 && "0".equals(uid) ? "granted" : "denied";
-                    }
-                } catch (IOException exception) {
-                    result = "unavailable";
-                } catch (InterruptedException exception) {
-                    Thread.currentThread().interrupt();
-                    result = "timeout";
-                }
-                String status = result;
-                runOnUiThread(() -> webView.evaluateJavascript(
-                        "window.onRootCheckResult(" + JSONObject.quote(status) + ")",
-                        null
-                ));
-            }, "sol-root-check").start();
+            }
         }
     }
 }
