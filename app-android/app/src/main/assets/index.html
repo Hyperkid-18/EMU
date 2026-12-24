@@ -60,6 +60,14 @@
       .system-details { margin: 10px 0; padding-top: 9px; border-top: 1px solid #ffffff10; color: #9997ad; font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
       .download-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 35px; border: 1px solid #baa0f13d; border-radius: 9px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; text-decoration: none; }
       .download-action:active { background: #a98ae738; }
+      .root-check { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 11px 12px; border: 1px solid #ffffff13; border-radius: 11px; background: #ffffff06; }
+      .root-check-copy strong,.root-check-copy small { display: block; }
+      .root-check-copy strong { font-size: 10px; }
+      .root-check-copy small { margin-top: 4px; color: #aaa8bb; font-size: 8px; line-height: 1.45; }
+      .root-check button { min-height: 31px; padding: 0 10px; border: 1px solid #baa0f13d; border-radius: 8px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; white-space: nowrap; }
+      .root-status { margin: 8px 0 0; color: #b8b4c8; font-size: 9px; line-height: 1.5; }
+      .root-status.granted { color: #9de2bc; }
+      .root-status.denied { color: #edbaaa; }
       .system-top { display: flex; align-items: center; gap: 10px; }
       .system-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; color: #27213d; font-size: 15px; font-weight: 800; }
       .infinity { background: linear-gradient(145deg,#b4ddff,#91aaff); }
@@ -91,7 +99,9 @@
         <div class="eyebrow">A CALMER WAY TO EXPLORE</div>
         <h1>Another system,<br><span>one safe step at a time.</span></h1>
         <p class="intro">Browse guest-system images from the current catalog. This build does not switch or install operating systems.</p>
-        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Image catalog only</strong><small>Guest image downloads are available below. This build has no root commands or switching runtime; downloading an image will not install or start it.</small></div></div>
+        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Catalog build — no switching runtime</strong><small>Guest images can be browsed and downloaded, but this build cannot install or boot them. Root access alone does not add switching support.</small></div></div>
+        <div class="root-check"><div class="root-check-copy"><strong>Check root access</strong><small>Runs a read-only `su -c id -u` check. It does not modify your device.</small></div><button id="root-check-button">Check</button></div>
+        <p class="root-status" id="root-status" role="status" aria-live="polite">Root has not been checked.</p>
         <div class="section-head"><h2>Guest systems</h2><span>Upstream image catalog</span></div>
         <div class="system-list">
           <article class="system-card"><div class="system-top"><span class="system-icon motorola">M</span><div class="system-meta"><strong>Hello UI 17</strong><small>Motorola Signature 27 · Android 17 guest</small></div><span class="status-pill">10.11 GB</span></div><p class="system-detail">The guest image is available in the upstream catalog. Tap through to download it.</p><button class="download-action" data-page="systems">Browse guest systems</button></article>
@@ -108,7 +118,7 @@
       <section id="about" hidden>
         <div class="eyebrow">ABOUT SOL</div><h1>Made to explore,<br><span>not to take risks.</span></h1>
         <p class="intro">This Android shell is a visual preview of a future system companion.</p>
-        <div class="about-card"><strong>What this build can do</strong><br>Browse the upstream guest-image catalog and open external image downloads.<br><br><strong>What this build cannot do</strong><br>Request root, use KernelSU or DirtyFrag, verify image hashes, install guest images, switch systems, or alter the host operating system.<br><br>Guest image files are hosted externally; no system image is bundled.</div>
+        <div class="about-card"><strong>What this build can do</strong><br>Check whether a root provider grants this app `su`, browse the upstream guest-image catalog, and open external image downloads.<br><br><strong>What this build cannot do</strong><br>Verify image hashes, install guest images, switch systems, or alter the host operating system. A successful root check confirms permission only; this catalog build contains no switching runtime.<br><br>Guest image files are hosted externally; no system image is bundled.</div>
       </section>
     </main>
     <nav aria-label="Main navigation">
@@ -127,6 +137,30 @@
       </article>`;
       const catalog = document.getElementById("catalog-list");
       const search = document.getElementById("system-search");
+      const rootStatus = document.getElementById("root-status");
+      document.getElementById("root-check-button").addEventListener("click", () => {
+        rootStatus.className = "root-status";
+        rootStatus.textContent = "Waiting for the root manager…";
+        if (window.SolRoot && typeof window.SolRoot.checkRoot === "function") {
+          window.SolRoot.checkRoot();
+        } else {
+          rootStatus.classList.add("denied");
+          rootStatus.textContent = "Root checks are available in the installed Android app, not in the browser preview.";
+        }
+      });
+      window.onRootCheckResult = (result) => {
+        rootStatus.className = "root-status";
+        if (result === "granted") {
+          rootStatus.classList.add("granted");
+          rootStatus.textContent = "Root access granted. This build still has no OS switching runtime.";
+        } else if (result === "denied") {
+          rootStatus.classList.add("denied");
+          rootStatus.textContent = "Root access was denied. Open KernelSU and allow Sol, then check again.";
+        } else {
+          rootStatus.classList.add("denied");
+          rootStatus.textContent = "Root could not be checked. Confirm a root provider is installed and try again.";
+        }
+      };
       const renderCatalog = () => {
         const query = search.value.trim().toLowerCase();
         const matching = window.guestImages.filter((image) =>
