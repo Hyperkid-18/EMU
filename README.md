@@ -2,9 +2,17 @@
 
 EMU now distributes **Limbo Emulator**, a real QEMU-based system emulator for Android. It runs virtual machines with an emulated x86-64 PC; it is not the previous Orbit app-catalog demo.
 
+## Sol app
+
+The `app-android/` project builds the installable **Sol** shell APK. It is informational only: guest-system switching is disabled, no root access is requested, and it does not alter the phone. The release workflow publishes `Sol-Android-Shell-Debug.apk` alongside the emulator APK. This preview is debug-signed; updating from a different workflow run may require uninstalling the previous build first.
+
+The repository root also contains a self-contained browser desktop concept. Open `index.html` in a browser to try its app launcher, quick settings, and sample apps.
+
 ## Get the APK
 
-Open [Releases](https://github.com/Hyperkid-18/EMU/releases) and download `EMU-Android-x86-QEMU.apk`. The APK is the upstream Limbo 6.0.1 Android x86 build, which includes QEMU 5.1.0 and supports ARM64 Android phones as the host.
+Open [Releases](https://github.com/Hyperkid-18/EMU/releases) to download `EMU-Android-x86-QEMU.apk` or the `Sol-Android-Shell-Debug.apk` preview.
+
+The emulator APK is the upstream Limbo 6.0.1 Android x86 build, which includes QEMU 5.1.0 and supports ARM64 Android phones as the host. Sol is an informational shell; it does not boot or install guest systems.
 
 This is an unmodified upstream APK mirrored in EMU's releases, not a binary built from the former Orbit source. Its SHA-256 is checked by the release workflow.
 
@@ -14,11 +22,11 @@ The emulator APK does **not** contain an Android operating-system image. You nee
 
 ## Build and release from your phone
 
-The GitHub Actions workflow publishes the pinned upstream emulator APK:
+The GitHub Actions workflow publishes both APKs:
 
-1. Open **Actions** and choose **Publish Android Emulator APK**.
+1. Open **Actions** and choose **Publish Android APKs**.
 2. Tap **Run workflow** and enter a new release tag, such as `v2.0.0`.
-3. When the workflow completes, open **Releases** and download `EMU-Android-x86-QEMU.apk`.
+3. When the workflow completes, open **Releases** to download either APK.
 
 The workflow downloads the upstream release and verifies its SHA-256 before publishing it. It does not compile QEMU from source.
 

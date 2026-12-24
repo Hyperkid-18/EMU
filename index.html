@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111329">
+    <title>Sol — a desktop for your day</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d6c2ff'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='29' fill='%2327213d'%3Es%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6.5 12.5a9.5 9.5 0 0 1 11 0M10 16a4 4 0 0 1 4 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M6 10h10v4H6z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M7 3h8l5 5v12a1 1 0 0 1-1 1H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M15 3v5h5M8 13h8m-8 4h8"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.7Z" transform="translate(-1.5 -2) scale(1.12)"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m6.4-6.4a9 9 0 1 1-12.8 0"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    </svg>
+
+    <main class="desktop">
+      <div class="wallpaper-glow glow-one"></div>
+      <div class="wallpaper-glow glow-two"></div>
+      <header class="topbar">
+        <button class="brand" id="launcher-button" aria-label="Open app launcher"><span class="brand-mark">s</span><span>sol</span></button>
+        <div class="topbar-center" id="top-date"></div>
+        <button class="system-status" id="quick-settings-button" aria-label="Open quick settings">
+          <svg class="icon"><use href="#i-wifi"/></svg><svg class="icon"><use href="#i-battery"/></svg><span id="top-clock"></span>
+        </button>
+      </header>
+
+      <section class="workspace" aria-label="Desktop">
+        <div class="welcome">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE, IN SYNC</div>
+          <h1>A little room<br>to <span>think clearly.</span></h1>
+          <p>Your day, gathered in one calm place.</p>
+        </div>
+
+        <div class="widget-grid">
+          <article class="widget weather-widget">
+            <div class="widget-heading"><span>YOUR AFTERNOON</span><button class="quiet-button" data-open="Weather" aria-label="Open weather"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+            <div class="weather-main"><div><span class="temperature">21°</span><span class="weather-condition">Mostly sunny</span></div><div class="sun-illustration" aria-hidden="true"><span></span></div></div>
+            <div class="weather-foot"><span>Feels like 22°</span><span>High 24° <i></i> Low 16°</span></div>
+          </article>
+
+          <article class="widget focus-widget">
+            <div class="widget-heading"><span>A MOMENT FOR YOU</span><span class="tiny-sparkle">✳</span></div>
+            <p class="focus-quote">“Almost everything will work again if you unplug it for a few minutes — including you.”</p>
+            <div class="focus-author">ANNE LAMOTT <span>·</span> WRITER</div>
+          </article>
+
+          <article class="widget agenda-widget">
+            <div class="widget-heading"><span>UP NEXT</span><button class="text-button" data-open="Calendar">Open calendar <svg class="icon"><use href="#i-chevron"/></svg></button></div>
+            <div class="agenda-row"><div class="agenda-time">2:30<span>PM</span></div><div class="agenda-marker"></div><div class="agenda-detail"><strong>Design catch-up</strong><span>Studio room <i></i> 30 min</span></div><div class="avatar-stack"><span>M</span><span>J</span><span>+2</span></div></div>
+            <div class="agenda-row agenda-next"><div class="agenda-time">4:00<span>PM</span></div><div class="agenda-marker"></div><div class="agenda-detail"><strong>Take a little walk</strong><span>A reminder to reset</span></div><div class="agenda-icon"><svg class="icon"><use href="#i-sun"/></svg></div></div>
+          </article>
+
+          <article class="widget note-widget" data-open="Notes" tabindex="0" role="button" aria-label="Open quick note">
+            <div class="note-top"><span class="note-label"><svg class="icon"><use href="#i-note"/></svg> QUICK NOTE</span><svg class="icon note-arrow"><use href="#i-arrow"/></svg></div>
+            <p id="note-preview">Good ideas need a place to land.</p>
+            <span class="note-hint">Tap to write something down</span>
+          </article>
+        </div>
+
+        <div class="desktop-apps">
+          <button class="desktop-app" data-open="Photos"><span class="app-icon app-photos"><svg class="icon"><use href="#i-image"/></svg></span><span>Photos</span></button>
+          <button class="desktop-app" data-open="Files"><span class="app-icon app-files"><svg class="icon"><use href="#i-folder"/></svg></span><span>My files</span></button>
+        </div>
+      </section>
+
+      <div class="dock-wrap">
+        <nav class="dock" aria-label="Favorite apps">
+          <button class="dock-launcher" id="dock-launcher" aria-label="App launcher"><span class="brand-mark">s</span></button>
+          <span class="dock-divider"></span>
+          <button class="dock-app" data-open="Browser" aria-label="Open browser"><span class="app-icon app-browser"><svg class="icon"><use href="#i-globe"/></svg></span><span class="dock-tooltip">Browser</span></button>
+          <button class="dock-app" data-open="Files" aria-label="Open files"><span class="app-icon app-files"><svg class="icon"><use href="#i-folder"/></svg></span><span class="dock-tooltip">Files</span></button>
+          <button class="dock-app" data-open="Notes" aria-label="Open notes"><span class="app-icon app-notes"><svg class="icon"><use href="#i-note"/></svg></span><span class="dock-tooltip">Notes</span></button>
+          <button class="dock-app" data-open="Photos" aria-label="Open photos"><span class="app-icon app-photos"><svg class="icon"><use href="#i-image"/></svg></span><span class="dock-tooltip">Photos</span></button>
+          <button class="dock-app" data-open="Music" aria-label="Open music"><span class="app-icon app-music"><svg class="icon"><use href="#i-music"/></svg></span><span class="dock-tooltip">Music</span></button>
+          <span class="dock-divider"></span>
+          <button class="dock-app" data-open="Settings" aria-label="Open settings"><span class="app-icon app-settings"><svg class="icon"><use href="#i-settings"/></svg></span><span class="dock-tooltip">Settings</span></button>
+        </nav>
+      </div>
+
+      <section class="popover launcher-popover" id="launcher-popover" aria-label="App launcher" hidden>
+        <div class="launcher-search"><svg class="icon"><use href="#i-search"/></svg><input id="app-search" type="search" placeholder="Find an app..." autocomplete="off"><kbd>/</kbd></div>
+        <div class="launcher-label">YOUR APPS</div>
+        <div class="launcher-grid" id="launcher-grid"></div>
+        <div class="launcher-footer"><span>Everything in its right place.</span><button id="launcher-settings" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg></button></div>
+      </section>
+
+      <section class="popover quick-popover" id="quick-popover" aria-label="Quick settings" hidden>
+        <div class="quick-header"><div><strong id="quick-clock"></strong><span id="quick-date"></span></div><button class="quiet-button" id="notifications-button" aria-label="Toggle notifications"><svg class="icon"><use href="#i-bell"/></svg></button></div>
+        <div class="quick-toggles">
+          <button class="quick-toggle active" data-toggle="wifi"><svg class="icon"><use href="#i-wifi"/></svg><span>Wi-Fi</span><small>Connected</small></button>
+          <button class="quick-toggle active" data-toggle="bluetooth"><svg class="icon"><use href="#i-battery"/></svg><span>Bluetooth</span><small>On</small></button>
+          <button class="quick-toggle" data-toggle="focus"><svg class="icon"><use href="#i-sun"/></svg><span>Focus</span><small>Off</small></button>
+          <button class="quick-toggle active" data-toggle="night"><svg class="icon"><use href="#i-cloud"/></svg><span>Night light</span><small>On</small></button>
+        </div>
+        <div class="brightness-control"><svg class="icon"><use href="#i-sun"/></svg><input aria-label="Brightness" type="range" min="15" max="100" value="82"></div>
+        <div class="quick-bottom"><span><svg class="icon"><use href="#i-battery"/></svg> Battery <strong>86%</strong></span><button id="quick-settings-open">All settings <svg class="icon"><use href="#i-chevron"/></svg></button></div>
+      </section>
+
+      <section class="app-window" id="app-window" aria-label="Application window" hidden>
+        <header class="window-bar"><div class="window-title"><span class="app-icon app-browser" id="window-app-icon"></span><strong id="window-title"></strong></div><div class="window-controls"><button id="window-minimize" aria-label="Minimize">−</button><button id="window-maximize" aria-label="Maximize"><svg class="icon"><use href="#i-expand"/></svg></button><button id="window-close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div></header>
+        <div class="window-content" id="window-content"></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="bottom-note">A quieter kind of desktop <span>✳</span></div>
+    </main>
+  </body>
+</html>

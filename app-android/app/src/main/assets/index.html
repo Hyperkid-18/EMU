@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17182e">
+    <title>Sol</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111225; color: #f8f7ff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 80% 0%, #44406b70, transparent 42%), #111225; }
+      button { color: inherit; font: inherit; }
+      .app { width: min(100%, 540px); min-height: 100vh; margin: 0 auto; padding: max(23px, env(safe-area-inset-top)) 19px max(94px, env(safe-area-inset-bottom)); }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 25px; }
+      .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 750; letter-spacing: -.4px; }
+      .mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 10px; background: linear-gradient(145deg,#f1d2ff,#b3c8ff); color: #27213d; font-weight: 800; }
+      .header-tag { color: #aaa8be; font-size: 10px; }
+      .eyebrow { color: #c7b9e8; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+      h1 { margin: 10px 0 7px; font-size: clamp(30px, 8vw, 39px); font-weight: 550; letter-spacing: -1.8px; line-height: 1.12; }
+      h1 span { color: #d6c2ff; }
+      .intro { margin: 0 0 23px; color: #aaa9bf; font-size: 12px; line-height: 1.6; }
+      .notice { display: flex; gap: 12px; padding: 15px; border: 1px solid #e5be7e35; border-radius: 15px; background: #c89f3020; }
+      .notice-icon { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 9px; background: #f0c97620; color: #f4d79e; font-weight: 700; }
+      .notice strong,.notice small { display: block; }
+      .notice strong { margin: 1px 0 5px; font-size: 12px; }
+      .notice small { color: #c4bda9; font-size: 10px; line-height: 1.55; }
+      .section-head { display: flex; align-items: center; justify-content: space-between; margin: 27px 1px 11px; }
+      .section-head h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.2px; }
+      .section-head span { color: #9997ad; font-size: 9px; }
+      .device-card,.system-card,.about-card { border: 1px solid #ffffff13; border-radius: 14px; background: linear-gradient(140deg,#2a2a49d9,#21223cdb); }
+      .device-card { display: flex; align-items: center; gap: 12px; padding: 15px; }
+      .device-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #ffffff18; border-radius: 12px; background: #ffffff0b; color: #d9c8ff; font-size: 17px; }
+      .device-meta { flex: 1; }
+      .device-meta strong,.device-meta small { display: block; }
+      .device-meta strong { font-size: 11px; font-weight: 600; }
+      .device-meta small { margin-top: 4px; color: #a6a4ba; font-size: 9px; }
+      .status-pill { padding: 5px 8px; border: 1px solid #ffffff14; border-radius: 20px; color: #bdb9cb; font-size: 8px; white-space: nowrap; }
+      .system-list { display: grid; gap: 9px; }
+      .system-card { padding: 14px; }
+      .system-top { display: flex; align-items: center; gap: 10px; }
+      .system-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; color: #27213d; font-size: 15px; font-weight: 800; }
+      .infinity { background: linear-gradient(145deg,#b4ddff,#91aaff); }
+      .pixel { background: linear-gradient(145deg,#f6c9e6,#bdaaff); }
+      .system-meta { flex: 1; min-width: 0; }
+      .system-meta strong,.system-meta small { display: block; }
+      .system-meta strong { font-size: 11px; font-weight: 600; }
+      .system-meta small { margin-top: 3px; color: #a5a3b8; font-size: 9px; }
+      .system-detail { margin: 12px 0; color: #aaa8bb; font-size: 9px; line-height: 1.5; }
+      .disabled-action { width: 100%; min-height: 34px; border: 1px solid #ffffff12; border-radius: 9px; background: #ffffff08; color: #9997ac; font-size: 9px; }
+      .disabled-action:disabled { opacity: 1; }
+      .about-card { padding: 15px; color: #b6b3c6; font-size: 10px; line-height: 1.65; }
+      .about-card strong { color: #f2eff8; }
+      nav { position: fixed; z-index: 2; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; gap: 8px; padding: 9px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #ffffff13; background: #191a30ed; backdrop-filter: blur(20px); }
+      nav button { display: grid; min-width: 82px; gap: 4px; justify-items: center; padding: 7px 12px; border: 0; border-radius: 10px; background: transparent; color: #aaa8bc; font-size: 9px; }
+      nav button.active { background: #c1a3ff18; color: #e4d8ff; }
+      nav button span { font-size: 15px; }
+      .toast { position: fixed; z-index: 3; right: 16px; bottom: 79px; left: 16px; width: max-content; max-width: calc(100% - 32px); margin: auto; padding: 10px 13px; border: 1px solid #ffffff1a; border-radius: 9px; background: #2a2942; color: #f4f1fa; font-size: 10px; opacity: 0; transform: translateY(6px); transition: .2s; pointer-events: none; }
+      .toast.visible { opacity: 1; transform: translateY(0); }
+      [hidden] { display: none !important; }
+      @media (min-width: 700px) { body { padding: 22px 0; } .app { min-height: calc(100vh - 44px); border: 1px solid #ffffff12; border-radius: 22px; background: #15162be8; box-shadow: 0 25px 80px #0005; } nav { right: auto; left: 50%; width: 538px; transform: translateX(-50%); border: 1px solid #ffffff13; border-bottom: 0; border-radius: 14px 14px 0 0; } }
+      @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header><div class="brand"><span class="mark">s</span> sol</div><span class="header-tag">SYSTEM COMPANION</span></header>
+      <section id="home">
+        <div class="eyebrow">A CALMER WAY TO EXPLORE</div>
+        <h1>Another system,<br><span>one safe step at a time.</span></h1>
+        <p class="intro">Browse guest-system options for your Galaxy. This preview does not switch or install operating systems.</p>
+        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Switching is turned off</strong><small>This shell build includes no root commands, guest images, or system-changing features. Your device is not modified.</small></div></div>
+        <div class="section-head"><h2>Target device</h2><span>Preview profile</span></div>
+        <div class="device-card"><span class="device-icon">▯</span><div class="device-meta"><strong>Galaxy S23 Ultra</strong><small>Android 17 · One UI 9.0</small></div><span class="status-pill">Not detected</span></div>
+        <div class="section-head"><h2>Guest systems</h2><span>Informational only</span></div>
+        <div class="system-list">
+          <article class="system-card"><div class="system-top"><span class="system-icon infinity">∞</span><div class="system-meta"><strong>Infinity-X 4.1</strong><small>Android guest · preview</small></div><span class="status-pill">Unavailable</span></div><p class="system-detail">No guest image is bundled in this build. Compatibility and setup are not verified by this app.</p><button class="disabled-action" disabled>Switching disabled</button></article>
+          <article class="system-card"><div class="system-top"><span class="system-icon pixel">✳</span><div class="system-meta"><strong>Pixel-style Android</strong><small>Android guest · preview</small></div><span class="status-pill">Unavailable</span></div><p class="system-detail">A visual catalog entry only. No PixelOS image or device-specific patches are included.</p><button class="disabled-action" disabled>Switching disabled</button></article>
+        </div>
+      </section>
+      <section id="systems" hidden>
+        <div class="eyebrow">SYSTEM LIBRARY</div><h1>Find your <span>next view.</span></h1>
+        <p class="intro">This shell lists concepts only. It does not fetch ROM files, validate images, or start another Android system.</p>
+        <div class="system-list">
+          <article class="system-card"><div class="system-top"><span class="system-icon infinity">∞</span><div class="system-meta"><strong>Infinity-X 4.1</strong><small>Galaxy S23 Ultra · preview only</small></div></div><p class="system-detail">A sample entry. No image, compatibility validation, or switcher is available here.</p><button class="disabled-action" disabled>Not available in this build</button></article>
+          <article class="system-card"><div class="system-top"><span class="system-icon pixel">✳</span><div class="system-meta"><strong>Pixel-style Android</strong><small>Galaxy S23 Ultra · preview only</small></div></div><p class="system-detail">A sample entry. PixelOS 17 is not included or marked compatible by this preview.</p><button class="disabled-action" disabled>Not available in this build</button></article>
+        </div>
+      </section>
+      <section id="about" hidden>
+        <div class="eyebrow">ABOUT SOL</div><h1>Made to explore,<br><span>not to take risks.</span></h1>
+        <p class="intro">This Android shell is a visual preview of a future system companion.</p>
+        <div class="about-card"><strong>What this build can do</strong><br>Show informational guest-system cards and navigate between screens.<br><br><strong>What this build cannot do</strong><br>Request root, use KernelSU or DirtyFrag, download ROMs, write device storage, switch systems, or alter the host operating system.<br><br>No system image is included. All switching actions are disabled.</div>
+      </section>
+    </main>
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="home"><span>⌂</span>Home</button>
+      <button data-page="systems"><span>◫</span>Systems</button>
+      <button data-page="about"><span>ⓘ</span>About</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      const pages = ["home", "systems", "about"];
+      document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => {
+        pages.forEach((page) => { document.getElementById(page).hidden = page !== button.dataset.page; });
+        document.querySelectorAll("[data-page]").forEach((item) => item.classList.toggle("active", item === button));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+    </script>
+  </body>
+</html>
