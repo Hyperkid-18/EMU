@@ -37,6 +37,29 @@
       .status-pill { padding: 5px 8px; border: 1px solid #ffffff14; border-radius: 20px; color: #bdb9cb; font-size: 8px; white-space: nowrap; }
       .system-list { display: grid; gap: 9px; }
       .system-card { padding: 14px; }
+      .catalog-tools { display: grid; gap: 9px; margin: 13px 0; }
+      .catalog-tools input { width: 100%; min-height: 38px; padding: 0 12px; border: 1px solid #ffffff16; border-radius: 10px; outline: 0; background: #ffffff09; color: #f8f7ff; font: inherit; font-size: 11px; }
+      .catalog-tools input:focus { border-color: #c6aaff80; }
+      .catalog-note { margin: 0; color: #aaa8bb; font-size: 9px; line-height: 1.55; }
+      .catalog-list { display: grid; gap: 9px; }
+      .system-card .system-meta small { line-height: 1.45; }
+      .system-meta strong { line-height: 1.4; }
+      .system-icon.coloros { background: linear-gradient(145deg,#ffc6a5,#ff9877); }
+      .system-icon.pixel { background: linear-gradient(145deg,#f6c9e6,#bdaaff); }
+      .system-icon.infinity { background: linear-gradient(145deg,#b4ddff,#91aaff); }
+      .system-icon.hyper { background: linear-gradient(145deg,#ffaeb5,#ed778e); }
+      .system-icon.nothing { background: linear-gradient(145deg,#dddded,#a9a9c1); }
+      .system-icon.oxygen { background: linear-gradient(145deg,#ffbbb8,#ee8586); }
+      .system-icon.origin { background: linear-gradient(145deg,#e8c29b,#ce907a); }
+      .system-icon.lineage { background: linear-gradient(145deg,#b8e8d5,#7cc4a6); }
+      .system-icon.samsung { background: linear-gradient(145deg,#c8d8ff,#8da8f7); }
+      .system-icon.pixelos { background: linear-gradient(145deg,#c2d4ff,#9baff4); }
+      .system-icon.evolution { background: linear-gradient(145deg,#e9c9ff,#bd9df2); }
+      .system-icon.android { background: linear-gradient(145deg,#c6efbb,#91d281); }
+      .system-icon.motorola { background: linear-gradient(145deg,#bcddff,#77a9ed); }
+      .system-details { margin: 10px 0; padding-top: 9px; border-top: 1px solid #ffffff10; color: #9997ad; font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+      .download-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 35px; border: 1px solid #baa0f13d; border-radius: 9px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; text-decoration: none; }
+      .download-action:active { background: #a98ae738; }
       .system-top { display: flex; align-items: center; gap: 10px; }
       .system-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; color: #27213d; font-size: 15px; font-weight: 800; }
       .infinity { background: linear-gradient(145deg,#b4ddff,#91aaff); }
@@ -67,28 +90,25 @@
       <section id="home">
         <div class="eyebrow">A CALMER WAY TO EXPLORE</div>
         <h1>Another system,<br><span>one safe step at a time.</span></h1>
-        <p class="intro">Browse guest-system options for your Galaxy. This preview does not switch or install operating systems.</p>
-        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Switching is turned off</strong><small>This shell build includes no root commands, guest images, or system-changing features. Your device is not modified.</small></div></div>
-        <div class="section-head"><h2>Target device</h2><span>Preview profile</span></div>
-        <div class="device-card"><span class="device-icon">▯</span><div class="device-meta"><strong>Galaxy S23 Ultra</strong><small>Android 17 · One UI 9.0</small></div><span class="status-pill">Not detected</span></div>
-        <div class="section-head"><h2>Guest systems</h2><span>Informational only</span></div>
+        <p class="intro">Browse guest-system images from the current catalog. This build does not switch or install operating systems.</p>
+        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Image catalog only</strong><small>Guest image downloads are available below. This build has no root commands or switching runtime; downloading an image will not install or start it.</small></div></div>
+        <div class="section-head"><h2>Guest systems</h2><span>Upstream image catalog</span></div>
         <div class="system-list">
-          <article class="system-card"><div class="system-top"><span class="system-icon infinity">∞</span><div class="system-meta"><strong>Infinity-X 4.1</strong><small>Android guest · preview</small></div><span class="status-pill">Unavailable</span></div><p class="system-detail">No guest image is bundled in this build. Compatibility and setup are not verified by this app.</p><button class="disabled-action" disabled>Switching disabled</button></article>
-          <article class="system-card"><div class="system-top"><span class="system-icon pixel">✳</span><div class="system-meta"><strong>Pixel-style Android</strong><small>Android guest · preview</small></div><span class="status-pill">Unavailable</span></div><p class="system-detail">A visual catalog entry only. No PixelOS image or device-specific patches are included.</p><button class="disabled-action" disabled>Switching disabled</button></article>
+          <article class="system-card"><div class="system-top"><span class="system-icon motorola">M</span><div class="system-meta"><strong>Hello UI 17</strong><small>Motorola Signature 27 · Android 17 guest</small></div><span class="status-pill">10.11 GB</span></div><p class="system-detail">The guest image is available in the upstream catalog. Tap through to download it.</p><button class="download-action" data-page="systems">Browse guest systems</button></article>
+          <article class="system-card"><div class="system-top"><span class="system-icon infinity">∞</span><div class="system-meta"><strong>Infinity-X 4.1</strong><small>Find X9 Ultra build · Android 17 guest</small></div><span class="status-pill">3.32 GB</span></div><p class="system-detail">An Android 17 guest image listed in the upstream catalog.</p><button class="download-action" data-page="systems">Browse guest systems</button></article>
         </div>
       </section>
       <section id="systems" hidden>
-        <div class="eyebrow">SYSTEM LIBRARY</div><h1>Find your <span>next view.</span></h1>
-        <p class="intro">This shell lists concepts only. It does not fetch ROM files, validate images, or start another Android system.</p>
-        <div class="system-list">
-          <article class="system-card"><div class="system-top"><span class="system-icon infinity">∞</span><div class="system-meta"><strong>Infinity-X 4.1</strong><small>Galaxy S23 Ultra · preview only</small></div></div><p class="system-detail">A sample entry. No image, compatibility validation, or switcher is available here.</p><button class="disabled-action" disabled>Not available in this build</button></article>
-          <article class="system-card"><div class="system-top"><span class="system-icon pixel">✳</span><div class="system-meta"><strong>Pixel-style Android</strong><small>Galaxy S23 Ultra · preview only</small></div></div><p class="system-detail">A sample entry. PixelOS 17 is not included or marked compatible by this preview.</p><button class="disabled-action" disabled>Not available in this build</button></article>
-        </div>
+        <div class="eyebrow">GUEST IMAGE LIBRARY</div><h1>Choose a <span>system image.</span></h1>
+        <p class="intro">Browse guest images currently listed by the upstream image catalog, including Motorola Hello UI 17.</p>
+        <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Images are large; runtime is separate</strong><small>Files are hosted externally and can be several gigabytes. This catalog can open image downloads, but this Sol build cannot verify, install, or boot guest systems.</small></div></div>
+        <div class="catalog-tools"><input id="system-search" type="search" placeholder="Search guest systems..." aria-label="Search guest systems"><p class="catalog-note">Catalog snapshot: December 24, 2026 · Image links and SHA-256 values from the upstream image catalog. Image listings are not device compatibility guarantees.</p></div>
+        <div class="catalog-list" id="catalog-list"></div>
       </section>
       <section id="about" hidden>
         <div class="eyebrow">ABOUT SOL</div><h1>Made to explore,<br><span>not to take risks.</span></h1>
         <p class="intro">This Android shell is a visual preview of a future system companion.</p>
-        <div class="about-card"><strong>What this build can do</strong><br>Show informational guest-system cards and navigate between screens.<br><br><strong>What this build cannot do</strong><br>Request root, use KernelSU or DirtyFrag, download ROMs, write device storage, switch systems, or alter the host operating system.<br><br>No system image is included. All switching actions are disabled.</div>
+        <div class="about-card"><strong>What this build can do</strong><br>Browse the upstream guest-image catalog and open external image downloads.<br><br><strong>What this build cannot do</strong><br>Request root, use KernelSU or DirtyFrag, verify image hashes, install guest images, switch systems, or alter the host operating system.<br><br>Guest image files are hosted externally; no system image is bundled.</div>
       </section>
     </main>
     <nav aria-label="Main navigation">
@@ -97,11 +117,30 @@
       <button data-page="about"><span>ⓘ</span>About</button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="catalog.js"></script>
     <script>
+      const imageIcon = (image) => `<span class="system-icon ${image.color}">${image.icon}</span>`;
+      const imageCard = (image) => `<article class="system-card">
+        <div class="system-top">${imageIcon(image)}<div class="system-meta"><strong>${image.name}</strong><small>${image.variant} · ${image.android}</small></div><span class="status-pill">${image.size}</span></div>
+        <div class="system-details">Image: ${image.file}<br>SHA-256: ${image.sha256}</div>
+        <a class="download-action" href="${image.url}" rel="noopener">Download guest image · ${image.size}</a>
+      </article>`;
+      const catalog = document.getElementById("catalog-list");
+      const search = document.getElementById("system-search");
+      const renderCatalog = () => {
+        const query = search.value.trim().toLowerCase();
+        const matching = window.guestImages.filter((image) =>
+          `${image.name} ${image.variant} ${image.android}`.toLowerCase().includes(query));
+        catalog.innerHTML = matching.length
+          ? matching.map(imageCard).join("")
+          : '<p class="catalog-note">No guest images match that search.</p>';
+      };
+      renderCatalog();
+      search.addEventListener("input", renderCatalog);
       const pages = ["home", "systems", "about"];
       document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => {
         pages.forEach((page) => { document.getElementById(page).hidden = page !== button.dataset.page; });
-        document.querySelectorAll("[data-page]").forEach((item) => item.classList.toggle("active", item === button));
+        document.querySelectorAll("nav [data-page]").forEach((item) => item.classList.toggle("active", item.dataset.page === button.dataset.page));
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
     </script>

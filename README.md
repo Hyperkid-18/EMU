@@ -4,13 +4,13 @@ EMU now distributes **Limbo Emulator**, a real QEMU-based system emulator for An
 
 ## Sol app
 
-The `app-android/` project builds the installable **Sol** shell APK. It is informational only: guest-system switching is disabled, no root access is requested, and it does not alter the phone. The release workflow publishes `Sol-Android-Shell-Debug.apk` alongside the emulator APK. This preview is debug-signed; updating from a different workflow run may require uninstalling the previous build first.
+The `app-android/` project builds the installable **Sol** APK. Its Systems screen lists guest images from the [upstream OneOS image catalog](https://github.com/fahadalijaved/OneOS/blob/main/docs/download-images.md), including Motorola Hello UI 17, PixelOS 17, and Infinity-X 4.1, with external download links and source SHA-256 values. The catalog is informational: this build does not verify, install, or boot guest systems; switching is disabled and no root access is requested. The release workflow publishes `Sol-Guest-Catalog-Debug.apk` alongside the emulator APK. This build is debug-signed; updating from a different workflow run may require uninstalling the previous build first.
 
 The repository root also contains a self-contained browser desktop concept. Open `index.html` in a browser to try its app launcher, quick settings, and sample apps.
 
 ## Get the APK
 
-Open [Releases](https://github.com/Hyperkid-18/EMU/releases) to download `EMU-Android-x86-QEMU.apk` or the `Sol-Android-Shell-Debug.apk` preview.
+Open [Releases](https://github.com/Hyperkid-18/EMU/releases) to download `EMU-Android-x86-QEMU.apk` or the `Sol-Guest-Catalog-Debug.apk` guest image catalog.
 
 The emulator APK is the upstream Limbo 6.0.1 Android x86 build, which includes QEMU 5.1.0 and supports ARM64 Android phones as the host. Sol is an informational shell; it does not boot or install guest systems.
 
