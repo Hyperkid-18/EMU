@@ -6,7 +6,7 @@ EMU now distributes **Limbo Emulator**, a real QEMU-based system emulator for An
 
 The `app-android/` project builds the installable **Sol** APK. Sol provides its own visual catalog and launches the separately installed official [OneOS app](https://github.com/fahadalijaved/OneOS) for device checks, root approval, image setup, and system switching. Guest-image names, external download links, and source SHA-256 values come from the [upstream catalog](https://github.com/fahadalijaved/OneOS/blob/main/docs/download-images.md). Sol does not bundle or reimplement the OneOS switching engine. The release workflow publishes `Sol-Guest-Catalog-Debug.apk` alongside the emulator APK. This build is debug-signed; updating from a different workflow run may require uninstalling the previous build first.
 
-The repository root also contains a self-contained browser desktop concept. Open `index.html` in a browser to try its app launcher, quick settings, and sample apps.
+Sol includes an optional **iOS-inspired visual theme** for Sol’s own screens. It is only a color and surface style—not iOS 27, an Apple OS image, or a bootable guest system. The repository root also contains a self-contained browser desktop concept. Open `index.html` in a browser to try its app launcher, quick settings, and sample apps.
 
 ## Get the APK
 

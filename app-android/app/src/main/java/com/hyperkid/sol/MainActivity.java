@@ -48,6 +48,7 @@ public final class MainActivity extends Activity {
             }
         });
         webView.getSettings().setJavaScriptEnabled(true);
+        webView.getSettings().setDomStorageEnabled(true);
         webView.addJavascriptInterface(new EngineBridge(), "SolEngine");
         webView.loadUrl("file:///android_asset/index.html");
         setContentView(webView);

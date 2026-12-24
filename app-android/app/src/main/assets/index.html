@@ -85,6 +85,35 @@
       [hidden] { display: none !important; }
       @media (min-width: 700px) { body { padding: 22px 0; } .app { min-height: calc(100vh - 44px); border: 1px solid #ffffff12; border-radius: 22px; background: #15162be8; box-shadow: 0 25px 80px #0005; } nav { right: auto; left: 50%; width: 538px; transform: translateX(-50%); border: 1px solid #ffffff13; border-bottom: 0; border-radius: 14px 14px 0 0; } }
       @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration: .01ms !important; } }
+
+      body[data-theme="ios-inspired"] { color-scheme: light; background: linear-gradient(160deg,#eaf1ff,#f6f7fb 45%,#edf1f8); color: #172033; }
+      body[data-theme="ios-inspired"] header { padding-bottom: 20px; }
+      body[data-theme="ios-inspired"] .mark { background: linear-gradient(145deg,#9ec5ff,#b5a7ff); color: #fff; box-shadow: 0 4px 13px #759fea45; }
+      body[data-theme="ios-inspired"] .header-tag, body[data-theme="ios-inspired"] .eyebrow { color:#667aa4; }
+      body[data-theme="ios-inspired"] h1 span { color:#477de2; }
+      body[data-theme="ios-inspired"] .intro { color:#667085; }
+      body[data-theme="ios-inspired"] .notice { border-color:#9eb8e9; background:#ffffffa8; box-shadow:0 8px 25px #51648510; }
+      body[data-theme="ios-inspired"] .notice-icon { background:#e6edff; color:#416fca; }
+      body[data-theme="ios-inspired"] .notice strong { color:#172033; }
+      body[data-theme="ios-inspired"] .notice small { color:#667085; }
+      body[data-theme="ios-inspired"] .section-head h2 { color:#1d2939; }
+      body[data-theme="ios-inspired"] .section-head span, body[data-theme="ios-inspired"] .catalog-note { color:#7b8495; }
+      body[data-theme="ios-inspired"] .system-card, body[data-theme="ios-inspired"] .about-card { border-color:#ffffff; background:#ffffffc9; box-shadow:0 8px 24px #34415a12; }
+      body[data-theme="ios-inspired"] .system-meta strong, body[data-theme="ios-inspired"] .about-card strong { color:#182230; }
+      body[data-theme="ios-inspired"] .system-meta small, body[data-theme="ios-inspired"] .system-detail, body[data-theme="ios-inspired"] .about-card { color:#667085; }
+      body[data-theme="ios-inspired"] .status-pill { border-color:#d7deeb; color:#5e687a; background:#f7f9fd; }
+      body[data-theme="ios-inspired"] .system-details { border-color:#e5e9f0; color:#737d8d; }
+      body[data-theme="ios-inspired"] .catalog-tools input { border-color:#d5ddeb; background:#ffffffc9; color:#182230; }
+      body[data-theme="ios-inspired"] .catalog-tools input::placeholder { color:#858fa0; }
+      body[data-theme="ios-inspired"] .download-action, body[data-theme="ios-inspired"] .engine-action { border-color:#8badf3; background:#e8efff; color:#285bb4; }
+      body[data-theme="ios-inspired"] .download-action:active, body[data-theme="ios-inspired"] .engine-action:active { background:#dce7ff; }
+      body[data-theme="ios-inspired"] .engine-status { color:#667085; }
+      body[data-theme="ios-inspired"] nav { border-color:#ffffff; background:#f7f9fbe8; box-shadow:0 -5px 22px #40527113; }
+      body[data-theme="ios-inspired"] nav button { color:#737d8e; }
+      body[data-theme="ios-inspired"] nav button.active { background:#e5edff; color:#3268c5; }
+      body[data-theme="ios-inspired"] .toast { border-color:#e0e5ed; background:#ffffffed; color:#182230; box-shadow:0 6px 24px #40527124; }
+      nav button { flex: 1; min-width: 0; max-width: 120px; padding-right: 6px; padding-left: 6px; }
+      @media (min-width:700px) { body[data-theme="ios-inspired"] .app { border-color:#fff; background:#f7f9fcdf; box-shadow:0 25px 80px #40527124; } body[data-theme="ios-inspired"] nav { border-color:#fff; border-bottom:0; } }
     </style>
   </head>
   <body>
@@ -117,10 +146,21 @@
         <p class="intro">This Android shell is a visual preview of a future system companion.</p>
         <div class="about-card"><strong>Sol is the styled catalog and launcher</strong><br>Sol browses the upstream guest-image catalog and opens the official OneOS app for its switching engine.<br><br><strong>OneOS handles</strong><br>Root approval, device compatibility checks, image validation, setup, switching, and return to the host system.<br><br>OneOS is a separate official app and is not bundled in Sol. Download it from the <a href="https://github.com/fahadalijaved/OneOS/releases/latest">official releases</a>.</div>
       </section>
+      <section id="appearance" hidden>
+        <div class="eyebrow">MAKE SOL YOURS</div><h1>Choose your <span>look.</span></h1>
+        <p class="intro">Change Sol’s colors and surfaces. Appearance themes do not install, contain, or boot another operating system.</p>
+        <div class="section-head"><h2>Appearance</h2><span id="theme-label">Sol dusk</span></div>
+        <div class="system-list">
+          <button class="system-card theme-choice" data-theme-choice="sol" aria-pressed="true"><div class="system-top"><span class="system-icon infinity">✳</span><div class="system-meta"><strong>Sol dusk</strong><small>Original dark Sol appearance</small></div><span class="status-pill theme-check">Selected</span></div></button>
+          <button class="system-card theme-choice" data-theme-choice="ios-inspired" aria-pressed="false"><div class="system-top"><span class="system-icon pixel">◉</span><div class="system-meta"><strong>iOS-inspired</strong><small>Light glass surfaces and blue accents</small></div><span class="status-pill theme-check">Preview</span></div></button>
+        </div>
+        <div class="notice" style="margin-top:14px" role="note"><span class="notice-icon">i</span><div><strong>Visual theme only</strong><small>This is not iOS 27 and cannot run Apple’s operating system or apps. It only changes Sol’s own interface; guest systems still come from the OneOS catalog.</small></div></div>
+      </section>
     </main>
     <nav aria-label="Main navigation">
       <button class="active" data-page="home"><span>⌂</span>Home</button>
       <button data-page="systems"><span>◫</span>Systems</button>
+      <button data-page="appearance"><span>◐</span>Style</button>
       <button data-page="about"><span>ⓘ</span>About</button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -154,7 +194,23 @@
       };
       renderCatalog();
       search.addEventListener("input", renderCatalog);
-      const pages = ["home", "systems", "about"];
+      const pages = ["home", "systems", "appearance", "about"];
+      const themeLabel = document.getElementById("theme-label");
+      const themeChoices = document.querySelectorAll("[data-theme-choice]");
+      function applyTheme(theme) {
+        const selected = theme === "ios-inspired" ? "ios-inspired" : "sol";
+        document.body.dataset.theme = selected;
+        themeLabel.textContent = selected === "ios-inspired" ? "iOS-inspired" : "Sol dusk";
+        themeChoices.forEach((button) => {
+          const active = button.dataset.themeChoice === selected;
+          button.setAttribute("aria-pressed", String(active));
+          button.querySelector(".theme-check").textContent = active ? "Selected" : "Preview";
+        });
+        document.querySelector('meta[name="theme-color"]').content = selected === "ios-inspired" ? "#eaf1ff" : "#17182e";
+        try { localStorage.setItem("sol-appearance", selected); } catch { /* Storage may be unavailable in browser previews. */ }
+      }
+      themeChoices.forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+      try { applyTheme(localStorage.getItem("sol-appearance")); } catch { applyTheme("sol"); }
       document.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => {
         pages.forEach((page) => { document.getElementById(page).hidden = page !== button.dataset.page; });
         document.querySelectorAll("nav [data-page]").forEach((item) => item.classList.toggle("active", item.dataset.page === button.dataset.page));

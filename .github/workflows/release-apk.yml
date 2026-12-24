@@ -76,6 +76,8 @@ jobs:
 
             `Sol-Guest-Catalog-Debug.apk` is a debug-signed styled catalog and launcher that opens the separately installed official OneOS app for its root checks and system-switching engine. It does not bundle or reimplement that engine. Debug builds from different workflow runs may require uninstalling the previous build before updating.
 
+            Sol includes an optional iOS-inspired visual theme. It changes only Sol's appearance and is not iOS 27 or a bootable operating system.
+
             Upstream source: https://github.com/limboemu/limbo/tree/v6.0.1-LimboEmulator
             License: GPL-2.0. The APK SHA-256 is verified before publication.
           files: |
