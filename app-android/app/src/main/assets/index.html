@@ -65,6 +65,7 @@
       .root-check-copy strong { font-size: 10px; }
       .root-check-copy small { margin-top: 4px; color: #aaa8bb; font-size: 8px; line-height: 1.45; }
       .root-check button { min-height: 31px; padding: 0 10px; border: 1px solid #baa0f13d; border-radius: 8px; background: #a98ae71a; color: #e4d8ff; font-size: 9px; white-space: nowrap; }
+      .root-check button:disabled { opacity: .65; }
       .root-status { margin: 8px 0 0; color: #b8b4c8; font-size: 9px; line-height: 1.5; }
       .root-status.granted { color: #9de2bc; }
       .root-status.denied { color: #edbaaa; }
@@ -100,7 +101,7 @@
         <h1>Another system,<br><span>one safe step at a time.</span></h1>
         <p class="intro">Browse guest-system images from the current catalog. This build does not switch or install operating systems.</p>
         <div class="notice" role="note"><span class="notice-icon">!</span><div><strong>Catalog build — no switching runtime</strong><small>Guest images can be browsed and downloaded, but this build cannot install or boot them. Root access alone does not add switching support.</small></div></div>
-        <div class="root-check"><div class="root-check-copy"><strong>Check root access</strong><small>Runs a read-only `su -c id -u` check. It does not modify your device.</small></div><button id="root-check-button">Check</button></div>
+        <div class="root-check"><div class="root-check-copy"><strong>Check root access</strong><small>Tap Check, then approve Sol in KernelSU or your root manager. It only runs `id -u`.</small></div><button id="root-check-button">Check</button></div>
         <p class="root-status" id="root-status" role="status" aria-live="polite">Root has not been checked.</p>
         <div class="section-head"><h2>Guest systems</h2><span>Upstream image catalog</span></div>
         <div class="system-list">
@@ -138,24 +139,42 @@
       const catalog = document.getElementById("catalog-list");
       const search = document.getElementById("system-search");
       const rootStatus = document.getElementById("root-status");
+      const rootCheckButton = document.getElementById("root-check-button");
+      let rootCheckTimeout;
       document.getElementById("root-check-button").addEventListener("click", () => {
+        clearTimeout(rootCheckTimeout);
+        rootCheckButton.disabled = true;
         rootStatus.className = "root-status";
-        rootStatus.textContent = "Waiting for the root manager…";
+        rootStatus.textContent = "Root request sent. Check your root manager for a prompt and approve Sol.";
         if (window.SolRoot && typeof window.SolRoot.checkRoot === "function") {
           window.SolRoot.checkRoot();
+          rootCheckTimeout = window.setTimeout(() => {
+            rootCheckButton.disabled = false;
+            rootStatus.classList.add("denied");
+            rootStatus.textContent = "No response from the root manager. Open KernelSU and check Sol's app policy.";
+          }, 25_000);
         } else {
+          rootCheckButton.disabled = false;
           rootStatus.classList.add("denied");
           rootStatus.textContent = "Root checks are available in the installed Android app, not in the browser preview.";
         }
       });
+      window.onRootCheckStarted = () => {
+        rootStatus.textContent = "Waiting for root approval. If no prompt appears, open KernelSU and check Sol's app policy.";
+      };
       window.onRootCheckResult = (result) => {
+        clearTimeout(rootCheckTimeout);
+        rootCheckButton.disabled = false;
         rootStatus.className = "root-status";
         if (result === "granted") {
           rootStatus.classList.add("granted");
           rootStatus.textContent = "Root access granted. This build still has no OS switching runtime.";
         } else if (result === "denied") {
           rootStatus.classList.add("denied");
-          rootStatus.textContent = "Root access was denied. Open KernelSU and allow Sol, then check again.";
+          rootStatus.textContent = "Root was denied or unavailable. Open KernelSU → Superuser, enable Sol, then check again.";
+        } else if (result === "timeout") {
+          rootStatus.classList.add("denied");
+          rootStatus.textContent = "No root response within 20 seconds. Check KernelSU for a pending request, then try again.";
         } else {
           rootStatus.classList.add("denied");
           rootStatus.textContent = "Root could not be checked. Confirm a root provider is installed and try again.";

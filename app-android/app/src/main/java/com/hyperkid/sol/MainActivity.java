@@ -1,16 +1,22 @@
 package com.hyperkid.sol;
 
+import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.app.Activity;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
-import android.webkit.JavascriptInterface;
+
 import org.json.JSONObject;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.TimeUnit;
 
 public final class MainActivity extends Activity {
     private WebView webView;
@@ -56,22 +62,35 @@ public final class MainActivity extends Activity {
     private final class RootDiagnostics {
         @JavascriptInterface
         public void checkRoot() {
+            runOnUiThread(() -> {
+                Toast.makeText(
+                        MainActivity.this,
+                        "Approve Sol's root request in your root manager.",
+                        Toast.LENGTH_LONG
+                ).show();
+                webView.evaluateJavascript("window.onRootCheckStarted()", null);
+            });
             new Thread(() -> {
                 String result = "unavailable";
                 try {
                     Process process = Runtime.getRuntime().exec(new String[]{"su", "-c", "id -u"});
-                    byte[] output = process.getInputStream().readNBytes(128);
-                    int exitCode = process.waitFor();
-                    String uid = new String(output, java.nio.charset.StandardCharsets.UTF_8).trim();
-                    if (exitCode == 0 && "0".equals(uid)) {
-                        result = "granted";
-                    } else if (exitCode == 1 || exitCode == 126 || exitCode == 127) {
-                        result = "denied";
+                    if (!process.waitFor(20, TimeUnit.SECONDS)) {
+                        process.destroyForcibly();
+                        result = "timeout";
+                    } else {
+                        byte[] output;
+                        try (InputStream input = process.getInputStream()) {
+                            output = input.readNBytes(128);
+                        }
+                        int exitCode = process.exitValue();
+                        String uid = new String(output, StandardCharsets.UTF_8).trim();
+                        result = exitCode == 0 && "0".equals(uid) ? "granted" : "denied";
                     }
-                } catch (java.io.IOException | InterruptedException exception) {
-                    if (exception instanceof InterruptedException) {
-                        Thread.currentThread().interrupt();
-                    }
+                } catch (IOException exception) {
+                    result = "unavailable";
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    result = "timeout";
                 }
                 String status = result;
                 runOnUiThread(() -> webView.evaluateJavascript(
